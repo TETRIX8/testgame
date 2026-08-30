@@ -288,33 +288,49 @@ export function mosqueHeart(tex: Tex): THREE.Group {
 export function agreementTower(tex: Tex): THREE.Group {
   const g = new THREE.Group();
   const stone = new THREE.MeshStandardMaterial({
-    map: tex.stone,
-    color: 0xe8dcc8,
-    roughness: 0.6,
-    metalness: 0.08,
+    map: tex.plaster,
+    color: 0xfff3dc,
+    roughness: 0.48,
+    metalness: 0.06,
+    emissive: 0x3a2a12,
+    emissiveIntensity: 0.18,
   });
-  const h = 92;
-  const geo = new THREE.CylinderGeometry(4.8, 8.5, h, 4);
+  const gold = new THREE.MeshStandardMaterial({
+    map: tex.gold,
+    color: 0xe6c56a,
+    metalness: 0.55,
+    roughness: 0.32,
+    emissive: 0x4a3a10,
+    emissiveIntensity: 0.25,
+  });
+  const h = 100;
+  const geo = new THREE.CylinderGeometry(6.2, 11.5, h, 4);
   geo.rotateY(Math.PI / 4);
   const body = new THREE.Mesh(geo, stone);
   body.position.y = h / 2;
   body.castShadow = true;
   g.add(body);
-  const belt = new THREE.Mesh(
-    new THREE.BoxGeometry(14, 3.2, 14),
-    new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.4, roughness: 0.4 }),
-  );
-  belt.position.y = 22;
+  const belt = new THREE.Mesh(new THREE.BoxGeometry(18, 3.6, 18), gold);
+  belt.position.y = 24;
   g.add(belt);
-  const roof = pyramidRoof(12, 10, new THREE.MeshStandardMaterial({ map: tex.roof, color: 0x5a5048 }));
-  roof.position.y = h + 4.2;
+  const belt2 = new THREE.Mesh(new THREE.BoxGeometry(14, 2.2, 14), gold);
+  belt2.position.y = 62;
+  g.add(belt2);
+  const roof = pyramidRoof(16, 14, gold);
+  roof.position.y = h + 6;
   g.add(roof);
   const glass = new THREE.Mesh(
-    new THREE.BoxGeometry(7.2, 4, 7.2),
-    new THREE.MeshStandardMaterial({ color: 0x88c4dd, transparent: true, opacity: 0.45, metalness: 0.6 }),
+    new THREE.BoxGeometry(8.4, 5, 8.4),
+    new THREE.MeshStandardMaterial({ color: 0x9fd4ea, transparent: true, opacity: 0.5, metalness: 0.6, emissive: 0x224455, emissiveIntensity: 0.2 }),
   );
-  glass.position.y = h - 3;
+  glass.position.y = h - 4;
   g.add(glass);
+  const flag = new THREE.Mesh(
+    new THREE.PlaneGeometry(7, 3.6),
+    new THREE.MeshStandardMaterial({ map: tex.flag, side: THREE.DoubleSide }),
+  );
+  flag.position.set(4.2, h + 12, 0);
+  g.add(flag);
   return g;
 }
 

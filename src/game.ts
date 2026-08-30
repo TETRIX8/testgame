@@ -49,7 +49,7 @@ export class Game {
   private py = 4;
   private pz = SPAWN.z;
   private yaw = SPAWN.yaw;
-  private pitch = 0.18;
+  private pitch = -0.06;
   private vx = 0;
   private vz = 0;
   private sitting = false;
@@ -321,7 +321,7 @@ export class Game {
     }
 
     if (!this.sitting) {
-      const speed = (this.input.running() ? 9.4 : 5.2);
+      const speed = this.input.running() ? 12.6 : 7.4;
       const fx = Math.sin(this.yaw);
       const fz = -Math.cos(this.yaw);
       const rx = Math.cos(this.yaw);
@@ -678,7 +678,7 @@ export class Game {
 
   private nearBench(): Bench | null {
     let best: Bench | null = null;
-    let bd = 2.4;
+    let bd = 3.8;
     for (const b of this.world.benches) {
       const d = dist(this.px, this.pz, b.x, b.z);
       if (d < bd) {

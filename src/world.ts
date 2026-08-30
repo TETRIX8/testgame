@@ -187,7 +187,7 @@ export function buildWorld(): World {
   const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x6a5a40, 0.85);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffe2b0, 1.35);
-  sun.position.set(-120, 220, 80);
+  sun.position.set(70, 210, 40);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -220;
@@ -196,6 +196,9 @@ export function buildWorld(): World {
   sun.shadow.camera.bottom = -220;
   sun.shadow.camera.far = 700;
   scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffe6c8, 0.55);
+  fill.position.set(30, 90, 160);
+  scene.add(fill);
   scene.add(new THREE.AmbientLight(0x405040, 0.25));
 
   scene.add(terrainMesh(tex));
@@ -290,8 +293,8 @@ export function buildWorld(): World {
   }
 
   for (let i = 0; i < 8; i++) {
-    const x = MAGAS.x - 10 + i * 4.2;
-    const z = MAGAS.z + 28;
+    const x = MAGAS.x - 8 + i * 4.2;
+    const z = MAGAS.z + 16;
     const b = benchMesh();
     const y = heightAt(x, z);
     b.position.set(x, y, z);
@@ -299,7 +302,7 @@ export function buildWorld(): World {
     benches.push({ x, z, y });
   }
 
-  cars.push({ x: MAGAS.x + 16, z: MAGAS.z + 32, yaw: 0, color: 0x2f5d3a, id: "park-suv" });
+  cars.push({ x: MAGAS.x + 11, z: MAGAS.z + 18, yaw: 0, color: 0x1c8f3e, id: "park-suv" });
   cars.push({ x: MAGAS.x - 40, z: MAGAS.z - 20, yaw: Math.PI / 2, color: 0xcfc6b0, id: "palace-sedan" });
 
   npcs.push(
