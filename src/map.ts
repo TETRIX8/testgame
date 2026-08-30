@@ -86,7 +86,7 @@ export const HIGHWAY: [number, number, number, number][] = [
   [TARGIM.x, TARGIM.z, THABA.x, THABA.z],
 ];
 
-export const SPAWN = { x: MAGAS.x + 14, z: MAGAS.z + 56, yaw: Math.PI };
+export const SPAWN = { x: MAGAS.x + 8, z: MAGAS.z + 36, yaw: 0 };
 
 export function dist2(ax: number, az: number, bx: number, bz: number): number {
   const dx = ax - bx;

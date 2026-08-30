@@ -246,6 +246,15 @@ export function buildWorld(): World {
   plaza.position.set(MAGAS.x, heightAt(MAGAS.x, MAGAS.z) + 0.06, MAGAS.z);
   scene.add(plaza);
 
+  const park = new THREE.Mesh(
+    new THREE.PlaneGeometry(48, 36),
+    new THREE.MeshStandardMaterial({ color: 0x4f7a3c, roughness: 0.95 }),
+  );
+  park.rotation.x = -Math.PI / 2;
+  park.position.set(MAGAS.x + 6, heightAt(MAGAS.x + 6, MAGAS.z + 40) + 0.07, MAGAS.z + 40);
+  park.receiveShadow = true;
+  scene.add(park);
+
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
     const fx = MAGAS.x + Math.cos(a) * 30;
@@ -266,7 +275,8 @@ export function buildWorld(): World {
     for (let iz = 0; iz < 6; iz++) {
       const x = 128 + ix * 28 + (ix % 2) * 2;
       const z = -360 + iz * 28;
-      if (dist(x, z, MAGAS.x, MAGAS.z) < 48) continue;
+      if (dist(x, z, MAGAS.x, MAGAS.z) < 62) continue;
+      if (dist(x, z, MAGAS.x + 8, MAGAS.z + 42) < 34) continue;
       if (dist(x, z, MAGAS.x - 62, MAGAS.z + 8) < 40) continue;
       if (dist(x, z, MAGAS.x + 78, MAGAS.z - 64) < 42) continue;
       const h = 8 + Math.floor(rng() * 10);
@@ -279,9 +289,9 @@ export function buildWorld(): World {
     }
   }
 
-  for (let i = 0; i < 10; i++) {
-    const x = MAGAS.x - 16 + (i % 5) * 8;
-    const z = MAGAS.z + 40 + Math.floor(i / 5) * 10;
+  for (let i = 0; i < 8; i++) {
+    const x = MAGAS.x - 10 + i * 4.2;
+    const z = MAGAS.z + 28;
     const b = benchMesh();
     const y = heightAt(x, z);
     b.position.set(x, y, z);
@@ -289,13 +299,13 @@ export function buildWorld(): World {
     benches.push({ x, z, y });
   }
 
-  cars.push({ x: MAGAS.x + 22, z: MAGAS.z + 50, yaw: 0.2, color: 0x2f5d3a, id: "park-suv" });
+  cars.push({ x: MAGAS.x + 16, z: MAGAS.z + 32, yaw: 0, color: 0x2f5d3a, id: "park-suv" });
   cars.push({ x: MAGAS.x - 40, z: MAGAS.z - 20, yaw: Math.PI / 2, color: 0xcfc6b0, id: "palace-sedan" });
 
   npcs.push(
-    { x: MAGAS.x + 20, z: MAGAS.z + 36, kind: "elder", name: "Дед Юсуп", wander: 8, special: "grandpa" },
+    { x: MAGAS.x + 20, z: MAGAS.z + 22, kind: "elder", name: "Дед Юсуп", wander: 8, special: "grandpa" },
     { x: MAGAS.x - 50, z: MAGAS.z + 4, kind: "elder", name: "Магомед", wander: 5, special: "magomed" },
-    { x: MAGAS.x + 6, z: MAGAS.z + 48, kind: "elder", name: "Ахмед", wander: 14 },
+    { x: MAGAS.x + 4, z: MAGAS.z + 30, kind: "elder", name: "Ахмед", wander: 6 },
     { x: MAGAS.x - 10, z: MAGAS.z + 22, kind: "youth", name: "Адам", wander: 22 },
     { x: MAGAS.x + 40, z: MAGAS.z - 10, kind: "woman", name: "Зарема", wander: 16 },
     { x: MAGAS.x - 20, z: MAGAS.z - 80, kind: "woman", name: "Лиза", wander: 10 },
@@ -444,7 +454,8 @@ export function buildWorld(): World {
   for (let i = 0; i < 70; i++) {
     const x = MAGAS.x - 90 + (i % 10) * 18;
     const z = MAGAS.z - 100 + Math.floor(i / 10) * 22;
-    if (dist(x, z, MAGAS.x, MAGAS.z) < 28) continue;
+    if (dist(x, z, MAGAS.x, MAGAS.z) < 50) continue;
+    if (dist(x, z, MAGAS.x + 8, MAGAS.z + 40) < 28) continue;
     const t = new THREE.Mesh(trunkG, new THREE.MeshStandardMaterial({ map: tex.bark }));
     const l = new THREE.Mesh(leafG, leafM);
     const y = heightAt(x, z);

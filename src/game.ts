@@ -73,7 +73,8 @@ export class Game {
   private radioT = 0;
   private radioI = 0;
   private sayT = 0;
-  private clock = new THREE.Clock();
+  private elapsed = 0;
+  private lastFrame = performance.now();
   private camDist = 7.2;
   private hud: Record<string, HTMLElement> = {};
   private mini: CanvasRenderingContext2D;
@@ -93,6 +94,9 @@ export class Game {
     this.input = new Input(this.renderer.domElement);
     this.playerMesh = personMesh("youth", 1);
     this.world.scene.add(this.playerMesh);
+    this.playerMesh.position.set(this.px, heightAt(this.px, this.pz), this.pz);
+    this.playerMesh.rotation.y = this.yaw;
+    this.updateCamera(0.016);
 
     for (const c of this.world.cars) {
       const mesh = carMesh(c.color);
@@ -230,9 +234,13 @@ export class Game {
 
   private loop = (): void => {
     requestAnimationFrame(this.loop);
-    const dt = Math.min(0.05, this.clock.getDelta());
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - this.lastFrame) / 1000);
+    this.lastFrame = now;
+    this.elapsed += dt;
     this.handleUi();
     if (this.playing && !this.overlayOpen()) this.update(dt);
+    else this.updateCamera(dt);
     this.drawMaps();
     this.renderer.render(this.world.scene, this.camera);
   };
@@ -332,7 +340,7 @@ export class Game {
     this.playerMesh.position.set(this.px, this.py, this.pz);
     this.playerMesh.rotation.y = this.yaw;
     if (!this.sitting && (this.vx || this.vz)) {
-      this.playerMesh.position.y += Math.abs(Math.sin(this.clock.elapsedTime * 10)) * 0.05;
+      this.playerMesh.position.y += Math.abs(Math.sin(this.elapsed * 10)) * 0.05;
     }
 
     const car = this.nearestCar();
@@ -527,7 +535,7 @@ export class Game {
         }
       } else {
         n.approach = false;
-        const t = this.clock.elapsedTime * 0.25 + n.homeX;
+        const t = this.elapsed * 0.25 + n.homeX;
         n.x = n.homeX + Math.cos(t) * n.wander * 0.35;
         n.z = n.homeZ + Math.sin(t * 0.8) * n.wander * 0.35;
       }
